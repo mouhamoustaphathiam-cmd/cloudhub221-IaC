@@ -4,6 +4,7 @@ provider "aws" {
     tags = {
       Entreprise       = "CloudHub221"
       GereParTerraform = true
+      GereParTerraform = "true"
       Owner            = "MM-THIAM"
     }
 
