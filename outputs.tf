@@ -8,3 +8,7 @@ output "arn_bucket_securite" {
   value       = data.aws_s3_bucket.bucket_secu.arn
 }
 
+output "retention_par_equipe" {
+  description = "nombres de jours de retention de chaque equipe"
+  value       = { for equipe, ret in module.bucket_equipe : equipe => ret.retention_jours }
+}
