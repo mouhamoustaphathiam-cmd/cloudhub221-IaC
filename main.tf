@@ -1,0 +1,23 @@
+provider "aws" {
+  region = "us-east-1"
+  default_tags {
+    tags = {
+      Entreprise       = "CloudHub221"
+      GereParTerraform = true
+      Owner            = "MM-THIAM"
+    }
+
+  }
+}
+resource "random_id" "suffixe" {
+  byte_length = 4
+}
+
+module "bucket_equipe" {
+  source   = "./modules/bucket-equipe"
+  for_each = toset(var.equipes)
+  nom      = join("-", ["cloudhub221", each.value, var.env-deploie, random_id.suffixe.hex])
+  tags = {
+    equipes = each.value
+  }
+}
