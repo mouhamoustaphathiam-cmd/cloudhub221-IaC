@@ -21,3 +21,13 @@ module "bucket_equipe" {
     equipes = each.value
   }
 }
+
+data "aws_s3_bucket" "bucket_secu" {
+  bucket = "cloudhub221-securite-logs-mmt"
+  lifecycle {
+    postcondition {
+      condition     = self.bucket_region == "us-east-1"
+      error_message = "le bucket de securite doit etre en us-east-1"
+    }
+  }
+}
