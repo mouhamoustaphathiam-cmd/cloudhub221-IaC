@@ -9,14 +9,14 @@ provider "aws" {
 
   }
 }
-resource "random_id" "suffixe" {
+resource "random_id" "suffixe_buckets" {
   byte_length = 4
 }
 
-module "bucket_equipe" {
+module "stockage_equipe" {
   source   = "./modules/bucket-equipe"
   for_each = toset(var.equipes)
-  nom      = join("-", ["cloudhub221", each.value, var.env-deploie, random_id.suffixe.hex])
+  nom      = join("-", ["cloudhub221", each.value, var.env-deploie, random_id.suffixe_buckets.hex])
   tags = {
     equipes = each.value
   }

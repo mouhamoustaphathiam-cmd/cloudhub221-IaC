@@ -1,6 +1,6 @@
 output "arns_par_equipe" {
   description = "arn de chaque equipe"
-  value       = { for equipe, arn in module.bucket_equipe : equipe => arn.arns_par_bucket }
+  value       = { for equipe, arn in module.stockage_equipe : equipe => arn.arns_par_bucket }
 }
 
 output "arn_bucket_securite" {
@@ -10,5 +10,5 @@ output "arn_bucket_securite" {
 
 output "retention_par_equipe" {
   description = "nombres de jours de retention de chaque equipe"
-  value       = { for equipe, ret in module.bucket_equipe : equipe => ret.retention_jours }
+  value       = { for equipe, ret in module.stockage_equipe : equipe => ret.retention_jours }
 }
