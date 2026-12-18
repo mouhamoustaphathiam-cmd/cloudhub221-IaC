@@ -11,7 +11,7 @@ variable "equipes" {
 
   validation {
     condition     = alltrue([for equipe in var.equipes : contains(["finance", "logistique", "marketing", "rh", "it"], equipe)])
-    error_message = "Equipe non autorisee "
+    error_message = "Equipe non autorisee. Valeurs permises : finance, marketing, logistique, rh, it."
   }
 }
 
