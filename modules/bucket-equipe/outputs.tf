@@ -8,3 +8,7 @@ output "arns_par_bucket" {
   value       = aws_s3_bucket.this.arn
 
 }
+
+output "retention_jours" {
+  value = var.retention_jours
+}
