@@ -20,7 +20,7 @@ variable "tags" {
 variable "retention_jours" {
   type = number
   validation {
-    condition     = var.retention_jours > 1
+    condition     = var.retention_jours >= 1
     error_message = "la retentions des donnees doit etre superieure a 1"
   }
 }
