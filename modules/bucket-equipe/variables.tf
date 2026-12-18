@@ -24,3 +24,9 @@ variable "retention_jours" {
     error_message = "la retentions des donnees doit etre superieure a 1"
   }
 }
+
+variable "versioning_actif" {
+  type    = bool
+  default = true
+
+}
