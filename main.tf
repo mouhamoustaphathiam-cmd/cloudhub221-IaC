@@ -21,6 +21,7 @@ module "stockage_equipe" {
     equipes = each.value
   }
   retention_jours = lookup(var.retention_jours, each.value, 30)
+
 }
 
 data "aws_s3_bucket" "bucket_secu" {
