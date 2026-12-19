@@ -3,6 +3,7 @@ resource "aws_s3_bucket" "this" {
   tags   = merge({ Environnement = var.environnement }, var.tags)
   lifecycle {
     prevent_destroy = true
+    ignore_changes  = [tags]
   }
 }
 
