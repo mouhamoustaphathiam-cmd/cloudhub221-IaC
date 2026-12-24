@@ -28,5 +28,4 @@ variable "retention_jours" {
 variable "versioning_actif" {
   type    = bool
   default = true
-
 }
