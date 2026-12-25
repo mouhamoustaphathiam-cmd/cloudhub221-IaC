@@ -1,0 +1,27 @@
+#!/bin/bash
+# Script execute au premier demarrage de l'instance (user_data)
+# Template Terraform : ${environnement} est remplace par Terraform avant l'envoi.
+# Les variables bash s'ecrivent SANS accolades ($TOKEN), pour que Terraform ne les touche pas.
+
+# 1. Installer et demarrer nginx
+dnf install -y nginx
+systemctl enable --now nginx
+
+# 2. Recuperer l'ID de l'instance avec IMDSv2 (jeton obligatoire)
+TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+INSTANCE_ID=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  "http://169.254.169.254/latest/meta-data/instance-id")
+
+# 3. Ecrire la page d'accueil
+cat > /usr/share/nginx/html/index.html <<EOF
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>CloudHub221</title></head>
+<body>
+  <h1>CloudHub221 - environnement : ${environnement}</h1>
+  <p>Instance : $INSTANCE_ID</p>
+  <p>Deploye avec Terraform</p>
+</body>
+</html>
+EOF

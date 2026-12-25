@@ -24,3 +24,16 @@ variable "retention_jours" {
   }
 
 }
+
+variable "regles_entrantes" {
+  description = "Les regles entrantes du groupe de securite web"
+  type = list(object({
+    port        = number
+    cidr        = string
+    description = string
+  }))
+  default = [
+    { port = 80, cidr = "0.0.0.0/0", description = "HTTP public" },
+    { port = 22, cidr = "41.82.207.152/32", description = "SSH admin" }
+  ]
+}
