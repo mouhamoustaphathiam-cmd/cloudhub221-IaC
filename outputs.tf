@@ -12,3 +12,13 @@ output "retention_par_equipe" {
   description = "nombres de jours de retention de chaque equipe"
   value       = { for equipe, ret in module.stockage_equipe : equipe => ret.retention_jours }
 }
+
+output "ip_publique" {
+  description = "adresse ip publique du serveur"
+  value       = aws_instance.serveur_web.public_ip
+}
+
+output "url_web" {
+  description = "url du serveur web"
+  value       = "http://${aws_instance.serveur_web.public_ip}"
+}
